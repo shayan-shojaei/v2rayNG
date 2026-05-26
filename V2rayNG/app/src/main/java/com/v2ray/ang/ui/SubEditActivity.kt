@@ -56,6 +56,7 @@ class SubEditActivity : BaseActivity() {
         binding.etUserAgent.text = Utils.getEditable(subItem.userAgent)
         binding.etFilter.text = Utils.getEditable(subItem.filter)
         binding.chkEnable.isChecked = subItem.enabled
+        binding.chkExcludeFromAllGroups.isChecked = subItem.excludeFromAllGroups
         binding.autoUpdateCheck.isChecked = subItem.autoUpdate
         binding.etUpdateInterval.text = Utils.getEditable(subItem.updateInterval.toString())
         binding.allowInsecureUrl.isChecked = subItem.allowInsecureUrl
@@ -72,6 +73,7 @@ class SubEditActivity : BaseActivity() {
         binding.etUrl.text = null
         binding.etFilter.text = null
         binding.chkEnable.isChecked = true
+        binding.chkExcludeFromAllGroups.isChecked = false
         binding.etUpdateInterval.text = null
         binding.etPreProfile.text = null
         binding.etNextProfile.text = null
@@ -120,6 +122,7 @@ class SubEditActivity : BaseActivity() {
         subItem.userAgent = binding.etUserAgent.text.toString()
         subItem.filter = binding.etFilter.text.toString()
         subItem.enabled = binding.chkEnable.isChecked
+        subItem.excludeFromAllGroups = binding.chkExcludeFromAllGroups.isChecked
         subItem.autoUpdate = binding.autoUpdateCheck.isChecked
 
         val intervalInput = binding.etUpdateInterval.text.toString().trim()

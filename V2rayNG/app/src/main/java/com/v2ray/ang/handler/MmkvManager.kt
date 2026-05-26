@@ -121,9 +121,12 @@ object MmkvManager {
             allServers.addAll(decodeServerList(DEFAULT_SUBSCRIPTION_ID))
         }
 
-        // Add servers from all subscriptions
+        // Add servers from all subscriptions (skip those excluded from "All groups")
         subsList.forEach { guid ->
-            allServers.addAll(decodeServerList(guid))
+            val subItem = decodeSubscription(guid)
+            if (subItem?.excludeFromAllGroups != true) {
+                allServers.addAll(decodeServerList(guid))
+            }
         }
 
         return allServers
